@@ -1,130 +1,121 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
-<head>
-<meta charset="UTF-8">
-<title>Adopt Me</title>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Adopt Me</title>
 
-<style>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+      }
 
-body{
-    font-family: Arial, sans-serif;
-    background:#f4f4f4;
-}
+      .container {
+        width: 600px;
+        margin: auto;
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      }
 
-.container{
-    width:600px;
-    margin:auto;
-    background:white;
-    padding:25px;
-    border-radius:10px;
-    box-shadow:0 0 10px rgba(0,0,0,0.1);
-}
+      h1 {
+        text-align: center;
+      }
 
-h1{
-    text-align:center;
-}
+      label {
+        font-weight: bold;
+      }
 
-label{
-    font-weight:bold;
-}
+      input[type="text"],
+      input[type="tel"],
+      input[type="email"],
+      input[type="number"],
+      textarea,
+      select {
+        width: 100%;
+        padding: 8px;
+        margin-top: 5px;
+        margin-bottom: 15px;
+      }
+      .radio-group {
+        margin-bottom: 15px;
+      }
 
-input[type=text],
-input[type=tel],
-input[type=email],
-input[type=number],
-textarea,
-select{
-    width:100%;
-    padding:8px;
-    margin-top:5px;
-    margin-bottom:15px;
-}
-.radio-group{
-    margin-bottom:15px;
-}
+      footer {
+        position: fixed;
+        bottom: 10px;
+        right: 10px;
+        font-size: 18px;
+      }
 
-footer{
-    position:fixed;
-    bottom:10px;
-    right:10px;
-    font-size:18px;
-}
+      button {
+        padding: 10px 20px;
+        background: #ff914d;
+        border: none;
+        color: white;
+        border-radius: 5px;
+        cursor: pointer;
+      }
 
-button{
-    padding:10px 20px;
-    background:#ff914d;
-    border:none;
-    color:white;
-    border-radius:5px;
-    cursor:pointer;
-}
+      button:hover {
+        background: #e8742f;
+      }
+    </style>
+  </head>
 
-button:hover{
-    background:#e8742f;
-}
+  <body>
+    <div class="container">
+      <h1>แบบฟอร์มขอรับอุปการะสุนัข</h1>
 
-</style>
+      <form id="adoptForm">
+        <h3>ข้อมูลผู้สนใจรับอุปการะ</h3>
 
-</head>
+        <label>ชื่อ - นามสกุล</label>
+        <input type="text" id="fullname" />
 
-<body>
+        <label>เบอร์ติดต่อ</label>
+        <input type="tel" id="phone" />
 
-<div class="container">
+        <label>Email</label>
+        <input type="email" />
 
-<h1>แบบฟอร์มขอรับอุปการะสุนัข</h1>
+        <h3>สิ่งแวดล้อมในการเลี้ยงดู</h3>
 
-<form>
+        <label>ที่อยู่</label>
+        <textarea rows="3"></textarea>
 
-<h3>ข้อมูลผู้สนใจรับอุปการะ</h3>
+        <label>ลักษณะที่พักอาศัย</label>
+        <select>
+          <option>บ้านสวน</option>
+          <option>บ้านเดี่ยว</option>
+          <option>บ้านทาวน์โฮม</option>
+          <option>คอนโดมิเนียม/หอพัก</option>
+        </select>
 
-<label>ชื่อ - นามสกุล</label>
-<input type="text" required>
+        <label>ลักษณะการเลี้ยง</label><br /><br />
 
-<label>เบอร์ติดต่อ</label>
-<input type="tel" required>
+        <input type="radio" name="dogplace" /> เลี้ยงสุนัขภายในบ้าน <br /><br />
+        <input type="radio" name="dogplace" /> เลี้ยงสุนัขภายนอกบ้าน<br /><br />
 
-<label>Email</label>
-<input type="email" required>
+        <label>จำนวนสัตว์เลี้ยงปัจจุบัน</label>
+        <input type="number" id="petcount" />
 
-<h3>สิ่งแวดล้อมในการเลี้ยงดู</h3>
+        <br />
 
-<label>ที่อยู่</label>
-<textarea rows="3"></textarea>
+        <input type="checkbox" id="accept" />
+        การส่งแบบฟอร์มนี้เป็นการแจ้งความสนใจ โดยไม่รับรองการได้รับอุปการะสุนัข
 
-<label>ลักษณะที่พักอาศัย</label>
-<select>
-<option>บ้านสวน</option>
-<option>บ้านเดี่ยว</option>
-<option>บ้านทาวน์โฮม</option>
-<option>คอนโดมิเนียม/หอพัก</option>
-</select>
+        <br /><br />
 
-<label>ลักษณะการเลี้ยง</label><br><br>
+        <button type="submit">ส่งแบบฟอร์ม</button>
+      </form>
+    </div>
 
-<input type="radio" name="dogplace"> เลี้ยงสุนัขภายในบ้าน <br><br>
-<input type="radio" name="dogplace"> เลี้ยงสุนัขภายนอกบ้าน<br><br>
-
-<label>จำนวนสัตว์เลี้ยงปัจจุบัน</label>
-<input type="number" min="0">
-
-<br>
-
-<input type="checkbox">การส่งแบบฟอร์มนี้เป็นการแจ้งความสนใจ โดยไม่รับรองการได้รับอุปการะสุนัข
-
-<br><br>
-
-<button type="submit">ส่งแบบฟอร์ม</button>
-
-</form>
-
-</div>
-
-<footer>
-รหัสนิสิต: 6833178521 <br>
-ชื่อ: Phacara Engchuan
-</footer>
-
-</body>
+    <footer>
+      รหัสนิสิต: 6833178521 <br />
+      ชื่อ: Phacara Engchuan
+    </footer>
+    <script src="adoptme.js"></script>
+  </body>
 </html>
-
